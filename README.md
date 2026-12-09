@@ -5,8 +5,8 @@ Based on OpenSSH 10.6p2 with post-quantum patches from Fedora 46.
 
 Adds on top of upstream OpenSSH 10.6p2:
 
-- ML-DSA authentication: `ssh-mldsa-44`, `ssh-mldsa-65`, `ssh-mldsa-87`
-- ML-KEM key exchange: `mlkem768x25519-sha256`, `mlkem768nistp256-sha256`, `mlkem1024nistp384-sha384`
+- Pure ML-DSA authentication: `ssh-mldsa-44`, `ssh-mldsa-65`, `ssh-mldsa-87`
+- ML-KEM-1024 key exchange: `mlkem1024nistp384-sha384`
 
 ## Installation
 
@@ -20,7 +20,7 @@ brew install 0xjunhao/post-quantum-openssh/post-quantum-openssh
 Add the installed binaries to your `PATH`:
 
 ```sh
-echo 'export PATH="$(brew --prefix)/opt/post-quantum-openssh/bin:$PATH"' >> ~/.zshrc
+echo 'export PATH="/opt/homebrew/opt/post-quantum-openssh/bin:$PATH"' >> ~/.zshrc
 exec zsh
 ```
 
@@ -33,7 +33,7 @@ $ ssh -V
 OpenSSH_10.6p2, OpenSSL 4.1.1 1 Dec 2026
 ```
 
-Verify supported post-quantum authentication algorithms:
+Verify supported post-quantum algorithms:
 
 ```sh
 $ ssh -Q key | grep mldsa
@@ -45,6 +45,10 @@ ssh-mldsa-65
 ssh-mldsa-65-cert-v01@golang.org
 ssh-mldsa-87
 ssh-mldsa-87-cert-v01@golang.org
+$ ssh -Q kex | grep mlkem
+mlkem768x25519-sha256
+mlkem768nistp256-sha256
+mlkem1024nistp384-sha384
 ```
 
 ## Usage
